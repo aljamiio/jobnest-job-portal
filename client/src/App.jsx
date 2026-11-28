@@ -24,6 +24,7 @@ import EmployerDashboard from './pages/dashboard/employer/EmployerDashboard'
 import CompanyProfile from './pages/dashboard/employer/CompanyProfile'
 import PostJob from './pages/dashboard/employer/PostJob'
 import ManageJobs from './pages/dashboard/employer/ManageJobs'
+import Applicants from './pages/dashboard/employer/Applicants'
 
 // Layouts
 import MainLayout from './layouts/MainLayout'
@@ -36,7 +37,6 @@ import NotFound from './pages/NotFound'
 function App() {
     return (
         <Routes>
-
             {/* Main Website Routes */}
             <Route element={<MainLayout />}>
                 <Route path="/" element={<Home />} />
@@ -49,82 +49,29 @@ function App() {
             <Route path="/register" element={<Register />} />
             <Route path="/forgot-password" element={<ForgotPassword />} />
 
-
             {/* Candidate Dashboard Routes */}
             <Route path="/candidate" element={<CandidateLayout />}>
-
-                <Route
-                    index
-                    element={<Navigate to="dashboard" replace />}
-                />
-
-                <Route
-                    path="dashboard"
-                    element={<CandidateDashboard />}
-                />
-
-                <Route
-                    path="profile"
-                    element={<MyProfile />}
-                />
-
-                <Route
-                    path="applications"
-                    element={<MyApplications />}
-                />
-
-                <Route
-                    path="applied-jobs"
-                    element={<AppliedJobs />}
-                />
-
-                <Route
-                    path="saved-jobs"
-                    element={<SavedJobs />}
-                />
-
-                <Route
-                    path="notifications"
-                    element={<Notifications />}
-                />
-
+                <Route index element={<Navigate to="dashboard" replace />} />
+                <Route path="dashboard" element={<CandidateDashboard />} />
+                <Route path="profile" element={<MyProfile />} />
+                <Route path="applications" element={<MyApplications />} />
+                <Route path="applied-jobs" element={<AppliedJobs />} />
+                <Route path="saved-jobs" element={<SavedJobs />} />
+                <Route path="notifications" element={<Notifications />} />
             </Route>
-
 
             {/* Employer Dashboard Routes */}
             <Route path="/employer" element={<EmployerLayout />}>
-
-                <Route
-                    index
-                    element={<Navigate to="dashboard" replace />}
-                />
-
-                <Route
-                    path="dashboard"
-                    element={<EmployerDashboard />}
-                />
-
-                <Route
-                    path="company-profile"
-                    element={<CompanyProfile />}
-                />
-
-                <Route
-                    path="post-job"
-                    element={<PostJob />}
-                />
-
-                <Route
-                    path="manage-jobs"
-                    element={<ManageJobs />}
-                />
-
+                <Route index element={<Navigate to="dashboard" replace />} />
+                <Route path="dashboard" element={<EmployerDashboard />} />
+                <Route path="company-profile" element={<CompanyProfile />} />
+                <Route path="post-job" element={<PostJob />} />
+                <Route path="manage-jobs" element={<ManageJobs />} />
+                <Route path="applicants" element={<Applicants />} />
             </Route>
-
 
             {/* Not Found Route */}
             <Route path="*" element={<NotFound />} />
-
         </Routes>
     )
 }
