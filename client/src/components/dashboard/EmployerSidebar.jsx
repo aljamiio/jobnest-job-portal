@@ -34,7 +34,6 @@ function EmployerSidebar() {
             path: '/employer/applicants',
             icon: '👥',
         },
-
         {
             name: 'Settings',
             path: '/employer/settings',
@@ -72,8 +71,9 @@ function EmployerSidebar() {
                     <NavLink
                         key={item.path}
                         to={item.path}
+                        end
                         className={({ isActive }) =>
-                            `flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition-colors duration-200 ${isActive
+                            `flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition-all duration-200 ${isActive
                                 ? 'bg-blue-600 text-white shadow-sm'
                                 : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800'
                             }`
@@ -83,7 +83,7 @@ function EmployerSidebar() {
                             {item.icon}
                         </span>
 
-                        {item.name}
+                        <span>{item.name}</span>
                     </NavLink>
                 ))}
 
@@ -97,7 +97,7 @@ function EmployerSidebar() {
                     className="w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium text-red-600 hover:bg-red-50 dark:hover:bg-red-950 transition-colors duration-200"
                 >
                     <span className="text-lg">🚪</span>
-                    Logout
+                    <span>Logout</span>
                 </button>
 
             </div>

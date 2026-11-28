@@ -25,6 +25,7 @@ import CompanyProfile from './pages/dashboard/employer/CompanyProfile'
 import PostJob from './pages/dashboard/employer/PostJob'
 import ManageJobs from './pages/dashboard/employer/ManageJobs'
 import Applicants from './pages/dashboard/employer/Applicants'
+import Settings from './pages/dashboard/employer/Settings'
 
 // Layouts
 import MainLayout from './layouts/MainLayout'
@@ -68,6 +69,7 @@ function App() {
                 <Route path="post-job" element={<PostJob />} />
                 <Route path="manage-jobs" element={<ManageJobs />} />
                 <Route path="applicants" element={<Applicants />} />
+                <Route path="settings" element={<Settings />} />
             </Route>
 
             {/* Not Found Route */}
