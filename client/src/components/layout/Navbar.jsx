@@ -9,7 +9,7 @@ function Navbar() {
 
   const navLinkClass = ({ isActive }) =>
     `text-sm font-medium transition-colors duration-200 ${isActive
-      ? 'text-blue-600'
+      ? 'text-blue-600 dark:text-blue-400'
       : 'text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400'
     }`
 
@@ -50,6 +50,10 @@ function Navbar() {
               Find Jobs
             </NavLink>
 
+            <NavLink to="/companies" className={navLinkClass}>
+              Companies
+            </NavLink>
+
           </div>
 
           {/* Desktop Actions */}
@@ -60,7 +64,11 @@ function Navbar() {
               onClick={toggleTheme}
               className="p-2.5 rounded-full text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition"
               aria-label="Toggle theme"
-              title={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
+              title={
+                theme === 'light'
+                  ? 'Switch to dark mode'
+                  : 'Switch to light mode'
+              }
             >
               {theme === 'light' ? '🌙' : '☀️'}
             </button>
@@ -117,13 +125,9 @@ function Navbar() {
 
             <NavLink
               to="/"
+              end
               onClick={closeMenu}
-              className={({ isActive }) =>
-                `block text-sm font-medium ${isActive
-                  ? 'text-blue-600'
-                  : 'text-gray-600 dark:text-gray-300'
-                }`
-              }
+              className={navLinkClass}
             >
               Home
             </NavLink>
@@ -134,6 +138,14 @@ function Navbar() {
               className={navLinkClass}
             >
               Find Jobs
+            </NavLink>
+
+            <NavLink
+              to="/companies"
+              onClick={closeMenu}
+              className={navLinkClass}
+            >
+              Companies
             </NavLink>
 
             <div className="flex flex-col gap-3 pt-3 border-t border-gray-200 dark:border-gray-800">

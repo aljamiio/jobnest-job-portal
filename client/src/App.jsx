@@ -6,6 +6,9 @@ import Home from './pages/Home'
 import Jobs from './pages/jobs/Jobs'
 import JobDetails from './pages/jobs/JobDetails'
 
+// Company Pages
+import Companies from './pages/companies/Companies'
+
 // Authentication Pages
 import Login from './pages/auth/Login'
 import Register from './pages/auth/Register'
@@ -43,6 +46,9 @@ function App() {
                 <Route path="/" element={<Home />} />
                 <Route path="/jobs" element={<Jobs />} />
                 <Route path="/jobs/:id" element={<JobDetails />} />
+
+                {/* Company Routes */}
+                <Route path="/companies" element={<Companies />} />
             </Route>
 
             {/* Authentication Routes */}
@@ -52,7 +58,10 @@ function App() {
 
             {/* Candidate Dashboard Routes */}
             <Route path="/candidate" element={<CandidateLayout />}>
-                <Route index element={<Navigate to="dashboard" replace />} />
+                <Route
+                    index
+                    element={<Navigate to="dashboard" replace />}
+                />
                 <Route path="dashboard" element={<CandidateDashboard />} />
                 <Route path="profile" element={<MyProfile />} />
                 <Route path="applications" element={<MyApplications />} />
@@ -63,7 +72,10 @@ function App() {
 
             {/* Employer Dashboard Routes */}
             <Route path="/employer" element={<EmployerLayout />}>
-                <Route index element={<Navigate to="dashboard" replace />} />
+                <Route
+                    index
+                    element={<Navigate to="dashboard" replace />}
+                />
                 <Route path="dashboard" element={<EmployerDashboard />} />
                 <Route path="company-profile" element={<CompanyProfile />} />
                 <Route path="post-job" element={<PostJob />} />
