@@ -23,6 +23,7 @@ import Notifications from './pages/dashboard/candidate/Notifications'
 import EmployerDashboard from './pages/dashboard/employer/EmployerDashboard'
 import CompanyProfile from './pages/dashboard/employer/CompanyProfile'
 import PostJob from './pages/dashboard/employer/PostJob'
+import ManageJobs from './pages/dashboard/employer/ManageJobs'
 
 // Layouts
 import MainLayout from './layouts/MainLayout'
@@ -111,6 +112,11 @@ function App() {
                 <Route
                     path="post-job"
                     element={<PostJob />}
+                />
+
+                <Route
+                    path="manage-jobs"
+                    element={<ManageJobs />}
                 />
 
             </Route>
