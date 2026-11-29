@@ -42,7 +42,7 @@ function Navbar() {
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center gap-8">
 
-            <NavLink to="/" className={navLinkClass}>
+            <NavLink to="/" end className={navLinkClass}>
               Home
             </NavLink>
 
@@ -52,6 +52,10 @@ function Navbar() {
 
             <NavLink to="/companies" className={navLinkClass}>
               Companies
+            </NavLink>
+
+            <NavLink to="/about" className={navLinkClass}>
+              About Us
             </NavLink>
 
           </div>
@@ -121,7 +125,7 @@ function Navbar() {
 
         {/* Mobile Navigation Menu */}
         {menuOpen && (
-          <div className="md:hidden border-t border-gray-200 dark:border-gray-800 py-4 space-y-4">
+          <div className="md:hidden border-t border-gray-200 dark:border-gray-800 py-4 space-y-4 flex flex-col">
 
             <NavLink
               to="/"
@@ -146,6 +150,14 @@ function Navbar() {
               className={navLinkClass}
             >
               Companies
+            </NavLink>
+
+            <NavLink
+              to="/about"
+              onClick={closeMenu}
+              className={navLinkClass}
+            >
+              About Us
             </NavLink>
 
             <div className="flex flex-col gap-3 pt-3 border-t border-gray-200 dark:border-gray-800">
