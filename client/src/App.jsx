@@ -36,6 +36,7 @@ import CandidateLayout from './layouts/CandidateLayout'
 import EmployerLayout from './layouts/EmployerLayout'
 
 // General Pages
+import About from './pages/general/About'
 import NotFound from './pages/NotFound'
 
 function App() {
@@ -49,6 +50,9 @@ function App() {
 
                 {/* Company Routes */}
                 <Route path="/companies" element={<Companies />} />
+
+                {/* General Routes */}
+                <Route path="/about" element={<About />} />
             </Route>
 
             {/* Authentication Routes */}
