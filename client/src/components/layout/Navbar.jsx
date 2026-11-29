@@ -98,6 +98,7 @@ function Navbar() {
           {/* Mobile Actions */}
           <div className="flex md:hidden items-center gap-2">
 
+            {/* Mobile Theme Toggle */}
             <button
               onClick={toggleTheme}
               className="p-2 rounded-lg text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800"
@@ -106,6 +107,7 @@ function Navbar() {
               {theme === 'light' ? '🌙' : '☀️'}
             </button>
 
+            {/* Mobile Menu Toggle */}
             <button
               onClick={() => setMenuOpen(!menuOpen)}
               className="p-2 rounded-lg text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800"
@@ -160,6 +162,7 @@ function Navbar() {
               About Us
             </NavLink>
 
+            {/* Mobile Login & Register */}
             <div className="flex flex-col gap-3 pt-3 border-t border-gray-200 dark:border-gray-800">
 
               <Link
