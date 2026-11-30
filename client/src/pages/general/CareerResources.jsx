@@ -1,5 +1,6 @@
 
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import { useTheme } from '../../context/ThemeContext'
 
 const resources = [
@@ -103,19 +104,38 @@ function CareerResources() {
 
     const [activeCategory, setActiveCategory] = useState('All')
     const [selectedResource, setSelectedResource] = useState(null)
+    const [searchTerm, setSearchTerm] = useState('')
 
-    const filteredResources =
-        activeCategory === 'All'
-            ? resources
-            : resources.filter(
-                (resource) => resource.category === activeCategory
-            )
+    // Search and Category Filtering
+    const filteredResources = resources.filter((resource) => {
+        const matchesCategory =
+            activeCategory === 'All' ||
+            resource.category === activeCategory
+
+        const searchText = searchTerm.trim().toLowerCase()
+
+        const matchesSearch =
+            resource.title.toLowerCase().includes(searchText) ||
+            resource.description.toLowerCase().includes(searchText) ||
+            resource.category.toLowerCase().includes(searchText)
+
+        return matchesCategory && matchesSearch
+    })
+
+    // Clear Search and Filters
+    const clearFilters = () => {
+        setSearchTerm('')
+        setActiveCategory('All')
+        setSelectedResource(null)
+    }
 
     const cardClass = isDark
         ? 'bg-gray-900 border-gray-800'
         : 'bg-white border-gray-200'
 
-    const mutedText = isDark ? 'text-gray-400' : 'text-gray-600'
+    const mutedText = isDark
+        ? 'text-gray-400'
+        : 'text-gray-600'
 
     return (
         <div className={`min-h-screen transition-colors duration-300 ${isDark
@@ -157,8 +177,48 @@ function CareerResources() {
 
                 </div>
 
+                {/* Search Bar */}
+                <div className="max-w-2xl mx-auto mb-8">
+
+                    <div className={`flex items-center gap-3 px-4 py-3 rounded-xl border ${isDark
+                            ? 'bg-gray-900 border-gray-700'
+                            : 'bg-white border-gray-200'
+                        }`}>
+
+                        <span className="text-xl">🔍</span>
+
+                        <input
+                            type="text"
+                            value={searchTerm}
+                            onChange={(e) => {
+                                setSearchTerm(e.target.value)
+                                setSelectedResource(null)
+                            }}
+                            placeholder="Search career resources..."
+                            className={`flex-1 bg-transparent outline-none text-sm ${isDark
+                                    ? 'text-white placeholder-gray-500'
+                                    : 'text-gray-900 placeholder-gray-400'
+                                }`}
+                        />
+
+                        {searchTerm && (
+                            <button
+                                onClick={() => {
+                                    setSearchTerm('')
+                                    setSelectedResource(null)
+                                }}
+                                className="text-gray-400 hover:text-blue-500 text-sm font-medium"
+                            >
+                                Clear
+                            </button>
+                        )}
+
+                    </div>
+
+                </div>
+
                 {/* Category Filters */}
-                <div className="flex flex-wrap justify-center gap-3 mb-12">
+                <div className="flex flex-wrap justify-center gap-3 mb-8">
 
                     {categories.map((category) => (
                         <button
@@ -180,87 +240,140 @@ function CareerResources() {
 
                 </div>
 
-                {/* Resource Cards */}
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+                {/* Results Information */}
+                <div className="flex flex-wrap items-center justify-between gap-3 mb-7">
 
-                    {filteredResources.map((resource) => (
-                        <article
-                            key={resource.id}
-                            className={`${cardClass} border rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg`}
+                    <p className={`${mutedText} text-sm`}>
+                        Showing <span className="font-semibold">{filteredResources.length}</span> of {resources.length} resources
+                    </p>
+
+                    {(searchTerm || activeCategory !== 'All') && (
+                        <button
+                            onClick={clearFilters}
+                            className="text-sm font-semibold text-blue-600 dark:text-blue-400 hover:underline"
                         >
-
-                            <div className="flex justify-between items-center mb-5">
-
-                                <div className={`w-14 h-14 rounded-xl flex items-center justify-center text-3xl ${isDark ? 'bg-gray-800' : 'bg-blue-50'
-                                    }`}>
-                                    {resource.icon}
-                                </div>
-
-                                <span className="text-xs font-medium text-blue-500 bg-blue-500/10 px-3 py-1.5 rounded-full">
-                                    {resource.category}
-                                </span>
-
-                            </div>
-
-                            <h3 className="text-xl font-bold mb-3">
-                                {resource.title}
-                            </h3>
-
-                            <p className={`${mutedText} text-sm leading-7 mb-5`}>
-                                {resource.description}
-                            </p>
-
-                            <div className={`flex items-center justify-between pt-4 border-t ${isDark ? 'border-gray-800' : 'border-gray-100'
-                                }`}>
-
-                                <span className={`${mutedText} text-sm`}>
-                                    {resource.readTime}
-                                </span>
-
-                                <button
-                                    onClick={() =>
-                                        setSelectedResource(
-                                            selectedResource === resource.id
-                                                ? null
-                                                : resource.id
-                                        )
-                                    }
-                                    className="text-blue-600 dark:text-blue-400 font-semibold text-sm hover:underline"
-                                >
-                                    {selectedResource === resource.id
-                                        ? 'Close Tips ↑'
-                                        : 'Explore Tips →'}
-                                </button>
-
-                            </div>
-
-                            {selectedResource === resource.id && (
-                                <div className={`mt-5 pt-5 border-t ${isDark ? 'border-gray-800' : 'border-gray-100'
-                                    }`}>
-
-                                    <h4 className="font-semibold mb-3">
-                                        Key Takeaways
-                                    </h4>
-
-                                    <ul className="space-y-3">
-                                        {resource.tips.map((tip, index) => (
-                                            <li
-                                                key={index}
-                                                className={`flex gap-2 text-sm ${mutedText}`}
-                                            >
-                                                <span className="text-blue-500">✓</span>
-                                                {tip}
-                                            </li>
-                                        ))}
-                                    </ul>
-
-                                </div>
-                            )}
-
-                        </article>
-                    ))}
+                            Clear All Filters ✕
+                        </button>
+                    )}
 
                 </div>
+
+                {/* Resource Cards */}
+                {filteredResources.length > 0 ? (
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+
+                        {filteredResources.map((resource) => (
+                            <article
+                                key={resource.id}
+                                className={`${cardClass} border rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg`}
+                            >
+
+                                <div className="flex justify-between items-center mb-5">
+
+                                    <div className={`w-14 h-14 rounded-xl flex items-center justify-center text-3xl ${isDark ? 'bg-gray-800' : 'bg-blue-50'
+                                        }`}>
+                                        {resource.icon}
+                                    </div>
+
+                                    <span className="text-xs font-medium text-blue-500 bg-blue-500/10 px-3 py-1.5 rounded-full">
+                                        {resource.category}
+                                    </span>
+
+                                </div>
+
+                                <h3 className="text-xl font-bold mb-3">
+                                    {resource.title}
+                                </h3>
+
+                                <p className={`${mutedText} text-sm leading-7 mb-5`}>
+                                    {resource.description}
+                                </p>
+
+                                <div className={`flex items-center justify-between pt-4 border-t ${isDark ? 'border-gray-800' : 'border-gray-100'
+                                    }`}>
+
+                                    <span className={`${mutedText} text-sm`}>
+                                        {resource.readTime}
+                                    </span>
+
+                                    <button
+                                        onClick={() =>
+                                            setSelectedResource(
+                                                selectedResource === resource.id
+                                                    ? null
+                                                    : resource.id
+                                            )
+                                        }
+                                        className="text-blue-600 dark:text-blue-400 font-semibold text-sm hover:underline"
+                                    >
+                                        {selectedResource === resource.id
+                                            ? 'Close Tips ↑'
+                                            : 'Explore Tips →'}
+                                    </button>
+
+                                </div>
+
+                                {/* Resource Details */}
+                                {selectedResource === resource.id && (
+                                    <div className={`mt-5 pt-5 border-t ${isDark ? 'border-gray-800' : 'border-gray-100'
+                                        }`}>
+
+                                        <h4 className="font-semibold mb-3">
+                                            Key Takeaways
+                                        </h4>
+
+                                        <ul className="space-y-3">
+                                            {resource.tips.map((tip, index) => (
+                                                <li
+                                                    key={index}
+                                                    className={`flex gap-2 text-sm ${mutedText}`}
+                                                >
+                                                    <span className="text-blue-500">✓</span>
+                                                    {tip}
+                                                </li>
+                                            ))}
+                                        </ul>
+
+                                    </div>
+                                )}
+
+                            </article>
+                        ))}
+
+                    </div>
+
+                ) : (
+
+                    /* No Results Message */
+                    <div className={`text-center py-16 px-5 rounded-2xl border ${isDark
+                            ? 'bg-gray-900 border-gray-800'
+                            : 'bg-white border-gray-200'
+                        }`}>
+
+                        <div className="text-5xl mb-5">
+                            🔎
+                        </div>
+
+                        <h3 className="text-xl font-bold mb-3">
+                            No Resources Found
+                        </h3>
+
+                        <p className={`${mutedText} mb-6 max-w-md mx-auto`}>
+                            We couldn't find any career resources matching your search.
+                            Try different keywords or change your category.
+                        </p>
+
+                        <button
+                            onClick={clearFilters}
+                            className="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-6 py-3 rounded-lg transition"
+                        >
+                            Clear Search & Filters
+                        </button>
+
+                    </div>
+
+                )}
 
             </section>
 
@@ -278,12 +391,12 @@ function CareerResources() {
                         towards your professional future.
                     </p>
 
-                    <a
-                        href="/jobs"
+                    <Link
+                        to="/jobs"
                         className="inline-block bg-white text-blue-600 font-semibold px-7 py-3 rounded-lg hover:bg-blue-50 transition"
                     >
                         Explore Jobs
-                    </a>
+                    </Link>
 
                 </div>
 
