@@ -40,7 +40,7 @@ function Navbar() {
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-8">
+          <div className="hidden md:flex items-center gap-6">
 
             <NavLink to="/" end className={navLinkClass}>
               Home
@@ -54,11 +54,14 @@ function Navbar() {
               Companies
             </NavLink>
 
+            <NavLink to="/career-resources" className={navLinkClass}>
+              Career Resources
+            </NavLink>
+
             <NavLink to="/about" className={navLinkClass}>
               About Us
             </NavLink>
 
-            {/* Contact */}
             <NavLink to="/contact" className={navLinkClass}>
               Contact
             </NavLink>
@@ -157,6 +160,14 @@ function Navbar() {
               className={navLinkClass}
             >
               Companies
+            </NavLink>
+
+            <NavLink
+              to="/career-resources"
+              onClick={closeMenu}
+              className={navLinkClass}
+            >
+              Career Resources
             </NavLink>
 
             <NavLink
