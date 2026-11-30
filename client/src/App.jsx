@@ -39,6 +39,7 @@ import EmployerLayout from './layouts/EmployerLayout'
 import About from './pages/general/About'
 import Contact from './pages/general/Contact'
 import CareerResources from './pages/general/CareerResources'
+import FAQ from './pages/general/FAQ'
 import NotFound from './pages/NotFound'
 
 function App() {
@@ -60,6 +61,7 @@ function App() {
                     path="/career-resources"
                     element={<CareerResources />}
                 />
+                <Route path="/faq" element={<FAQ />} />
             </Route>
 
             {/* Authentication Routes */}

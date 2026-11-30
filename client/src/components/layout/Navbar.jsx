@@ -66,6 +66,11 @@ function Navbar() {
               Contact
             </NavLink>
 
+            {/* FAQ */}
+            <NavLink to="/faq" className={navLinkClass}>
+              FAQ
+            </NavLink>
+
           </div>
 
           {/* Desktop Actions */}
@@ -185,6 +190,15 @@ function Navbar() {
               className={navLinkClass}
             >
               Contact
+            </NavLink>
+
+            {/* Mobile FAQ */}
+            <NavLink
+              to="/faq"
+              onClick={closeMenu}
+              className={navLinkClass}
+            >
+              FAQ
             </NavLink>
 
             {/* Mobile Login & Register */}
