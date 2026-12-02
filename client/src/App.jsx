@@ -30,10 +30,14 @@ import ManageJobs from './pages/dashboard/employer/ManageJobs'
 import Applicants from './pages/dashboard/employer/Applicants'
 import Settings from './pages/dashboard/employer/Settings'
 
+// Admin Dashboard Pages
+import AdminDashboard from './pages/dashboard/admin/AdminDashboard'
+
 // Layouts
 import MainLayout from './layouts/MainLayout'
 import CandidateLayout from './layouts/CandidateLayout'
 import EmployerLayout from './layouts/EmployerLayout'
+import AdminLayout from './layouts/AdminLayout'
 
 // General Pages
 import About from './pages/general/About'
@@ -95,6 +99,15 @@ function App() {
                 <Route path="manage-jobs" element={<ManageJobs />} />
                 <Route path="applicants" element={<Applicants />} />
                 <Route path="settings" element={<Settings />} />
+            </Route>
+
+            {/* Admin Dashboard Routes */}
+            <Route path="/admin" element={<AdminLayout />}>
+                <Route
+                    index
+                    element={<Navigate to="dashboard" replace />}
+                />
+                <Route path="dashboard" element={<AdminDashboard />} />
             </Route>
 
             {/* Not Found Route */}

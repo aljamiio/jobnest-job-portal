@@ -9,41 +9,13 @@ function AdminSidebar() {
     const navigate = useNavigate()
 
     const menuItems = [
-        {
-            name: 'Dashboard',
-            path: '/admin/dashboard',
-            icon: '📊',
-        },
-        {
-            name: 'Manage Users',
-            path: '/admin/users',
-            icon: '👥',
-        },
-        {
-            name: 'Manage Jobs',
-            path: '/admin/jobs',
-            icon: '💼',
-        },
-        {
-            name: 'Manage Companies',
-            path: '/admin/companies',
-            icon: '🏢',
-        },
-        {
-            name: 'Applications',
-            path: '/admin/applications',
-            icon: '📄',
-        },
-        {
-            name: 'Reports & Analytics',
-            path: '/admin/reports',
-            icon: '📈',
-        },
-        {
-            name: 'Settings',
-            path: '/admin/settings',
-            icon: '⚙️',
-        },
+        { name: 'Dashboard', path: '/admin/dashboard', icon: '📊' },
+        { name: 'Manage Users', path: '/admin/users', icon: '👥' },
+        { name: 'Manage Jobs', path: '/admin/jobs', icon: '💼' },
+        { name: 'Manage Companies', path: '/admin/companies', icon: '🏢' },
+        { name: 'Applications', path: '/admin/applications', icon: '📄' },
+        { name: 'Reports & Analytics', path: '/admin/reports', icon: '📈' },
+        { name: 'Settings', path: '/admin/settings', icon: '⚙️' },
     ]
 
     const handleLogout = () => {
@@ -52,7 +24,7 @@ function AdminSidebar() {
     }
 
     return (
-        <aside className="w-64 min-h-screen shrink-0 bg-white dark:bg-gray-900 border-r border-gray-200 dark:border-gray-800 p-5 flex flex-col">
+        <aside className="fixed left-0 top-0 z-50 flex h-screen w-64 flex-col border-r border-gray-200 bg-white p-5 dark:border-gray-800 dark:bg-gray-900">
 
             {/* Brand Logo */}
             <div className="mb-8">
@@ -70,22 +42,22 @@ function AdminSidebar() {
             </div>
 
             {/* Admin Label */}
-            <p className="text-xs font-semibold uppercase tracking-wider text-gray-400 mb-4 px-2">
+            <p className="mb-4 px-2 text-xs font-semibold uppercase tracking-wider text-gray-400">
                 Administration
             </p>
 
             {/* Navigation Menu */}
-            <nav className="space-y-2 flex-1">
+            <nav className="flex-1 space-y-2 overflow-y-auto">
                 {menuItems.map((item) => (
                     <NavLink
                         key={item.path}
                         to={item.path}
                         end
                         className={({ isActive }) =>
-                            `flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition-all duration-200 ${
+                            `flex items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium transition-all duration-200 ${
                                 isActive
                                     ? 'bg-blue-600 text-white shadow-sm'
-                                    : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800'
+                                    : 'text-gray-600 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800'
                             }`
                         }
                     >
@@ -96,10 +68,10 @@ function AdminSidebar() {
             </nav>
 
             {/* Logout */}
-            <div className="border-t border-gray-200 dark:border-gray-800 pt-5 mt-6">
+            <div className="mt-6 border-t border-gray-200 pt-5 dark:border-gray-800">
                 <button
                     onClick={handleLogout}
-                    className="w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium text-red-600 hover:bg-red-50 dark:hover:bg-red-950 transition-colors duration-200"
+                    className="flex w-full items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium text-red-600 transition-colors duration-200 hover:bg-red-50 dark:hover:bg-red-950"
                 >
                     <span className="text-lg">🚪</span>
                     <span>Logout</span>
