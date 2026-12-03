@@ -32,6 +32,7 @@ import Settings from './pages/dashboard/employer/Settings'
 
 // Admin Dashboard Pages
 import AdminDashboard from './pages/dashboard/admin/AdminDashboard'
+import ManageUsers from './pages/dashboard/admin/ManageUsers'
 
 // Layouts
 import MainLayout from './layouts/MainLayout'
@@ -108,6 +109,7 @@ function App() {
                     element={<Navigate to="dashboard" replace />}
                 />
                 <Route path="dashboard" element={<AdminDashboard />} />
+                <Route path="users" element={<ManageUsers />} />
             </Route>
 
             {/* Not Found Route */}
