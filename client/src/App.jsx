@@ -45,6 +45,9 @@ import CandidateLayout from './layouts/CandidateLayout'
 import EmployerLayout from './layouts/EmployerLayout'
 import AdminLayout from './layouts/AdminLayout'
 
+// Route Protection
+import ProtectedRoute from './routes/ProtectedRoute'
+
 // General Pages
 import About from './pages/general/About'
 import Contact from './pages/general/Contact'
@@ -55,7 +58,7 @@ import NotFound from './pages/NotFound'
 function App() {
     return (
         <Routes>
-            {/* Main Website Routes */}
+            {/* Main Website Routes - Public */}
             <Route element={<MainLayout />}>
                 <Route path="/" element={<Home />} />
                 <Route path="/jobs" element={<Jobs />} />
@@ -74,52 +77,76 @@ function App() {
                 <Route path="/faq" element={<FAQ />} />
             </Route>
 
-            {/* Authentication Routes */}
+            {/* Authentication Routes - Public */}
             <Route path="/login" element={<Login />} />
             <Route path="/register" element={<Register />} />
             <Route path="/forgot-password" element={<ForgotPassword />} />
 
-            {/* Candidate Dashboard Routes */}
-            <Route path="/candidate" element={<CandidateLayout />}>
-                <Route
-                    index
-                    element={<Navigate to="dashboard" replace />}
-                />
-                <Route path="dashboard" element={<CandidateDashboard />} />
-                <Route path="profile" element={<MyProfile />} />
-                <Route path="applications" element={<MyApplications />} />
-                <Route path="applied-jobs" element={<AppliedJobs />} />
-                <Route path="saved-jobs" element={<SavedJobs />} />
-                <Route path="notifications" element={<Notifications />} />
+            {/* Candidate Dashboard - Candidate Only */}
+            <Route element={<ProtectedRoute allowedRoles={['candidate']} />}>
+                <Route path="/candidate" element={<CandidateLayout />}>
+                    <Route
+                        index
+                        element={<Navigate to="dashboard" replace />}
+                    />
+                    <Route
+                        path="dashboard"
+                        element={<CandidateDashboard />}
+                    />
+                    <Route path="profile" element={<MyProfile />} />
+                    <Route
+                        path="applications"
+                        element={<MyApplications />}
+                    />
+                    <Route path="applied-jobs" element={<AppliedJobs />} />
+                    <Route path="saved-jobs" element={<SavedJobs />} />
+                    <Route
+                        path="notifications"
+                        element={<Notifications />}
+                    />
+                </Route>
             </Route>
 
-            {/* Employer Dashboard Routes */}
-            <Route path="/employer" element={<EmployerLayout />}>
-                <Route
-                    index
-                    element={<Navigate to="dashboard" replace />}
-                />
-                <Route path="dashboard" element={<EmployerDashboard />} />
-                <Route path="company-profile" element={<CompanyProfile />} />
-                <Route path="post-job" element={<PostJob />} />
-                <Route path="manage-jobs" element={<ManageJobs />} />
-                <Route path="applicants" element={<Applicants />} />
-                <Route path="settings" element={<Settings />} />
+            {/* Employer Dashboard - Employer Only */}
+            <Route element={<ProtectedRoute allowedRoles={['employer']} />}>
+                <Route path="/employer" element={<EmployerLayout />}>
+                    <Route
+                        index
+                        element={<Navigate to="dashboard" replace />}
+                    />
+                    <Route
+                        path="dashboard"
+                        element={<EmployerDashboard />}
+                    />
+                    <Route
+                        path="company-profile"
+                        element={<CompanyProfile />}
+                    />
+                    <Route path="post-job" element={<PostJob />} />
+                    <Route path="manage-jobs" element={<ManageJobs />} />
+                    <Route path="applicants" element={<Applicants />} />
+                    <Route path="settings" element={<Settings />} />
+                </Route>
             </Route>
 
-            {/* Admin Dashboard Routes */}
-            <Route path="/admin" element={<AdminLayout />}>
-                <Route
-                    index
-                    element={<Navigate to="dashboard" replace />}
-                />
-                <Route path="dashboard" element={<AdminDashboard />} />
-                <Route path="users" element={<ManageUsers />} />
-                <Route path="jobs" element={<AdminManageJobs />} />
-                <Route path="companies" element={<ManageCompanies />} />
-                <Route path="applications" element={<ManageApplications />} />
-                <Route path="reports" element={<ReportsAnalytics />} />
-                <Route path="settings" element={<AdminSettings />} />
+            {/* Admin Dashboard - Admin Only */}
+            <Route element={<ProtectedRoute allowedRoles={['admin']} />}>
+                <Route path="/admin" element={<AdminLayout />}>
+                    <Route
+                        index
+                        element={<Navigate to="dashboard" replace />}
+                    />
+                    <Route path="dashboard" element={<AdminDashboard />} />
+                    <Route path="users" element={<ManageUsers />} />
+                    <Route path="jobs" element={<AdminManageJobs />} />
+                    <Route path="companies" element={<ManageCompanies />} />
+                    <Route
+                        path="applications"
+                        element={<ManageApplications />}
+                    />
+                    <Route path="reports" element={<ReportsAnalytics />} />
+                    <Route path="settings" element={<AdminSettings />} />
+                </Route>
             </Route>
 
             {/* Not Found Route */}
