@@ -29,6 +29,7 @@ function Login() {
     return newErrors
   }
 
+  // Handle Login
   const handleSubmit = (e) => {
     e.preventDefault()
 
@@ -36,6 +37,7 @@ function Login() {
 
     const email = formData.get('email').trim()
     const password = formData.get('password')
+    const role = formData.get('role')
 
     const validationErrors = validateForm(email, password)
 
@@ -45,9 +47,34 @@ function Login() {
       return
     }
 
-    login({ email })
+    if (!role) {
+      setErrors({ role: 'Please select your account type.' })
+      return
+    }
 
-    navigate('/')
+    // Temporary Mock Authentication
+    login({
+      email,
+      role
+    })
+
+    // Role-based Navigation
+    switch (role) {
+      case 'candidate':
+        navigate('/candidate/dashboard')
+        break
+
+      case 'employer':
+        navigate('/employer/dashboard')
+        break
+
+      case 'admin':
+        navigate('/admin/dashboard')
+        break
+
+      default:
+        navigate('/login')
+    }
   }
 
   const handleInputChange = (field) => {
@@ -211,6 +238,35 @@ function Login() {
                     </p>
                   )}
 
+                </div>
+
+                {/* Account Type */}
+                <div>
+                  <label
+                    htmlFor="role"
+                    className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2"
+                  >
+                    Account Type
+                  </label>
+
+                  <select
+                    id="role"
+                    name="role"
+                    required
+                    defaultValue="candidate"
+                    onChange={() => handleInputChange('role')}
+                    className="w-full px-4 py-3.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 transition"
+                  >
+                    <option value="candidate">Candidate</option>
+                    <option value="employer">Employer</option>
+                    <option value="admin">Admin</option>
+                  </select>
+
+                  {errors.role && (
+                    <p className="text-red-500 text-sm mt-2" role="alert">
+                      {errors.role}
+                    </p>
+                  )}
                 </div>
 
                 {/* Password */}
