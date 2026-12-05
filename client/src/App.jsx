@@ -36,6 +36,7 @@ import ManageUsers from './pages/dashboard/admin/ManageUsers'
 import AdminManageJobs from './pages/dashboard/admin/ManageJobs'
 import ManageCompanies from './pages/dashboard/admin/ManageCompanies'
 import ManageApplications from './pages/dashboard/admin/ManageApplications'
+import ReportsAnalytics from './pages/dashboard/admin/ReportsAnalytics'
 
 // Layouts
 import MainLayout from './layouts/MainLayout'
@@ -116,6 +117,7 @@ function App() {
                 <Route path="jobs" element={<AdminManageJobs />} />
                 <Route path="companies" element={<ManageCompanies />} />
                 <Route path="applications" element={<ManageApplications />} />
+                <Route path="reports" element={<ReportsAnalytics />} />
             </Route>
 
             {/* Not Found Route */}
